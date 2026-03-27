@@ -1,0 +1,115 @@
+:root {
+      --orange1: #F87B1B;
+      --orange2: #FFB366;
+      --text: #333;
+      --bg: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+   /* Soulignement moderne des grands titres */
+h1, h2 {
+  position: relative;
+  padding-bottom: 6px;
+}
+
+/* h1::after, */
+h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 250px;        /* tu peux modifier la longueur */
+  height: 3px;        /* épaisseur */
+  background: linear-gradient(90deg, #F87B1B, #FFB366); /* dégradé makwab */
+  border-radius: 4px;
+}
+
+
+    /* HEADER */
+    header {
+      padding: 3rem 1rem;
+      text-align: center;
+      color: white;
+      background: linear-gradient(135deg, var(--orange1), var(--orange2));
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    /* MAIN */
+    main {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    h2 {
+      margin-top: 2rem;
+      color: var(--orange1);
+      font-size: 1.4rem;
+    }
+
+    p, li {
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    ul {
+      padding-left: 1.5rem;
+    }
+
+    a {
+      color: var(--orange1);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* INFO BOX */
+    .infobox {
+      background: #fff7ed;
+      border-left: 5px solid var(--orange1);
+      padding: 1rem 1.2rem;
+      margin: 2rem 0;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: 3rem;
+      padding: 1.5rem;
+      background: linear-gradient(135deg, var(--orange1), var(--orange2));
+      color: white;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: white;
+      text-decoration: underline;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.5rem;
+      }
+      main {
+        padding: 0 1rem;
+      }
+    }

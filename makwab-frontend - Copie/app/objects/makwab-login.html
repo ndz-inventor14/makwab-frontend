@@ -1,0 +1,86 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion – makwab</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="../assets/icon/icon.ico">
+  <link rel="stylesheet" href="../css/auth.css">
+</head>
+
+<body>
+  <div class="orange-background">
+
+    <div class="login-container">
+
+      <!-- LOGO -->
+      <img src="../assets/images/logo/logo-makwab.png" alt="Logo makwab" style="width: 60%;">
+
+      <!-- MESSAGE PRINCIPAL -->
+      <div style="margin-top:20px; text-align:center;">
+        <h1 style="margin-bottom:10px;">Bienvenue sur makwab <span style="color: #F87B1B;">●</span> </h1>
+        <br>
+        <h4>
+        <p  style="font-size:0.95rem; line-height:1.4; color:#444;">
+          Votre objet a été enregistré avec succès.
+        </p>
+
+        <p style="font-size:0.95rem; line-height:1.4; color:#444;">
+          Pour accéder à votre fiche personnelle et gérer vos objets en toute sécurité,
+          veuillez vous connecter à votre espace <span style="color: #F87B1B;" >makwab</span>.
+          </h4>
+        </p>
+      </div>
+
+      <!-- FORMULAIRE -->
+      <form id="loginForm" style="margin-top:20px;">
+        
+        <input 
+          type="email" 
+          id="email" 
+          placeholder="Email" 
+          required 
+          autocomplete="username"
+        >
+
+        <div class="password-field">
+          <input 
+            type="password" 
+            id="password" 
+            placeholder="Mot de passe" 
+            required 
+            autocomplete="current-password"
+          >
+          <span id="togglePassword" class="toggle-icon">👁️</span>
+        </div>
+
+        <button type="submit">Accéder à mon espace</button>
+      </form>
+      <!-- ASTUCE UX -->
+
+      <p style="font-size:0.85rem; margin-top:10px; color:#888;">
+          🔒 Vos informations sont sécurisées et accessibles uniquement par vous.
+        </p>
+      <p style="text-align:center; margin-top:10px; font-size:0.8rem; color:#888;">
+        
+      </p>
+      </p>
+
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div id="successModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Connexion réussie 🎉</h2>
+      <p id="modalMessage">Redirection vers votre espace...</p>
+      <button id="goDashboard">Continuer</button>
+    </div>
+  </div>
+
+  <script type="module" src="../js/auth.js"></script>
+</body>
+</html>

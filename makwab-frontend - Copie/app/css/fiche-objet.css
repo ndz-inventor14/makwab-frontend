@@ -1,0 +1,221 @@
+ /* =========================
+   RESET & BASE
+========================= */
+:root{
+  --orange:#F87B1B;
+  --blue:#1877F2;
+  --bg:#F87B1B;
+  --card:#ffffff;
+  --muted:#6b7280;
+  font-family:"Quicksand",sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  background:var(--bg);
+  color:#111;
+  line-height:1.5;
+  font-weight: bold;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.container{
+  padding:12px;
+}
+
+.card{
+  background:var(--card);
+  border-radius:16px;
+  padding:16px;
+  max-width:980px;
+  margin:auto;
+}
+
+/* =========================
+   HEADER
+========================= */
+.logo-center{
+  text-align:center;
+}
+
+#logo{
+  width:200px;
+}
+
+.slogan-makwab{
+  font-size:.9rem;
+  margin-top:6px;
+}
+
+.slogan-makwab strong{color:var(--orange)}
+
+.titre-makwab{
+  text-align:center;
+  font-size:1.9rem;
+  margin:16px 0;
+  color: linear-gradient(to right, #F87B1B, #ffb366); /* dégradé makwab */
+}
+
+.titre-makwab span{color:var(--orange)}
+
+.titre-makwab::after{
+  content:"";
+  display:block;
+  height:4px;
+  width:70%;
+  max-width:260px;
+  margin:8px auto 0;
+  background:linear-gradient(90deg,#F87B1B,#ffb366);
+  border-radius:3px;
+}
+
+/* =========================
+   GRID
+========================= */
+.grid{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+/* =========================
+   IMAGES (PROBLÈME MAJEUR FIXÉ)
+========================= */
+.img-wrap{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+}
+
+.img-wrap img{
+  width:100%;
+  border-radius:12px;
+  object-fit:cover;
+  max-height:260px;
+}
+
+/* =========================
+   BLOCS
+========================= */
+.section{
+  background:#fbfdff;
+  border-radius:14px;
+  padding:14px;
+}
+
+.small{
+  font-size:.8rem;
+  color:var(--muted);
+}
+
+.value{
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+/* =========================
+   QUOTE
+========================= */
+.makwab-quote{
+  background:#fff7f0;
+  border-left:4px solid var(--orange);
+  padding:14px;
+  border-radius:0 14px 14px 0;
+  font-style:italic;
+}
+
+.makwab-quote footer{
+  text-align:right;
+  font-size:.8rem;
+  margin-top:6px;
+}
+
+/* =========================
+   QR
+========================= */
+.qr-container{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.qr-box{
+  width:80px;
+  height:80px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:12px;
+  background:#fff;
+  box-shadow:0 4px 12px rgba(0,0,0,.1);
+}
+
+/* =========================
+   CONTACTS
+========================= */
+#contactActions{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+  margin-top:10px;
+}
+
+.contact-icon{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  cursor:pointer;
+}
+
+.contact-icon i{font-size:1.8rem}
+
+/* =========================
+   BUTTONS
+========================= */
+.btn{
+  width:100%;
+  padding:12px;
+  border-radius:12px;
+  font-weight:700;
+  border:none;
+}
+
+.btn.ghost{
+  background:transparent;
+  color:var(--orange);
+  border:2px solid rgba(248,123,27,.4);
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer{
+  text-align:center;
+  margin-top:16px;
+  font-size:.8rem;
+  color:var(--muted);
+}
+
+/* =========================
+   DESKTOP
+========================= */
+@media(min-width:900px){
+  .grid{
+    flex-direction:row;
+  }
+
+  .main-col{flex:2}
+  .aside-col{flex:1}
+
+  .img-wrap{
+    grid-template-columns:repeat(3,1fr);
+  }
+
+  .img-wrap img{
+    max-height:220px;
+  }
+}

@@ -1,0 +1,556 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Créer un compte – Makwab</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="icon/logo.ico">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Quicksand',sans-serif; }
+
+     /* <!-- CSS de la modal --> */
+
+       /* Menu flottant ultra premium */
+#floatingMenu {
+  position: fixed !important;
+  bottom: 25px;
+  right: 25px;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+#floatingMenu #floatingBtn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #F87B1B !important;
+  color: #fff !important;
+  font-size: 28px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(248,123,27,0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#floatingMenu #floatingBtn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 30px rgba(248,123,27,0.6);
+}
+
+#floatingMenu #floatingItems {
+  display: none;
+  margin-bottom: 10px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  padding: 0.5rem 0;
+  min-width: 200px;
+}
+
+#floatingMenu #floatingItems a {
+  display: block;
+  padding: 0.75rem 1.2rem;
+  color: #111 !important;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+#floatingMenu #floatingItems a:hover {
+  background: rgba(248,123,27,0.12);
+  color: #F87B1B !important;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+}
+.modal-content {
+  background: #fff;
+  padding: 30px 25px;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+.modal-content h2 { margin-bottom: 15px; }
+.modal-content p { margin-bottom: 20px; font-size: 1rem; }
+.modal-content .close {
+  position: absolute;
+  top: 10px; right: 15px;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+#goDashboard {
+  padding: 10px 20px;
+  background-color: #ff7f2a;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#goDashboard:hover { background-color: #ff5500; }
+
+    body {
+      background-color: #f87b1b; /* Fond orange Makwab */
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+      padding:20px;
+    }
+
+    /* Container formulaire */
+    .signup-container {
+      background-color:#fff;
+      padding:50px 40px;
+      border-radius:16px;
+      width:100%;
+      max-width:450px;
+      text-align:center;
+      box-shadow:0 8px 24px rgba(0,0,0,0.2);
+      border: 2px solid #f87b1b; /* contour orange */
+    }
+
+    /* Logo */
+    .signup-container img {
+      width:120px;
+      margin-bottom:20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor:pointer;
+    }
+    .signup-container img:hover {
+      transform: scale(1.1) rotate(10deg);
+      box-shadow: 0 6px 16px rgba(255,127,42,0.5);
+    }
+
+    h2 {
+      color:#f87b1b;
+      margin-bottom:30px;
+      font-weight:700;
+    }
+
+    input {
+      width:100%;
+      padding:14px 12px;
+      margin-bottom:15px;
+      border-radius:10px;
+      border:1px solid #f87b1b;
+      font-size:1rem;
+      font-weight:500;
+    }
+
+    button {
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:10px;
+      background-color:#f87b1b;
+      color:#fff;
+      font-weight:700;
+      font-size:1rem;
+      cursor:pointer;
+      transition: background 0.3s;
+    }
+    button:hover { background-color:#e06a0f; }
+
+    .signup-footer {
+      text-align:center;
+      margin-top:20px;
+      font-size:0.95rem;
+    }
+    .signup-footer a {
+      color:#f87b1b;
+      text-decoration:none;
+      font-weight:500;
+    }
+    .signup-footer a:hover { text-decoration:underline; }
+
+    /* Responsive */
+    @media(max-width:500px){
+      .signup-container { padding:30px 20px; }
+      h2 { font-size:1.6rem; }
+      input, button { padding:12px; font-size:0.95rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-container">
+    <img src="logo.jpg" alt="Logo Makwab">
+    <h2>Créer un compte makwab</h2>
+    <form id="signupForm">
+      <input type="text" id="firstName" placeholder="Prénom" required>
+      <input type="text" id="lastName" placeholder="Nom" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Mot de passe" required>
+      <input type="password" id="confirmPassword" placeholder="Confirmer le mot de passe" required>
+      <button type="submit">S'inscrire</button>
+    </form>
+    <div class="signup-footer">
+      <p style="font-weight: 500;">Déjà un compte ? <a href="login.html">Se connecter</a></p>
+    </div>
+  </div>
+
+<!-- Modal HTML -->
+<div id="successModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>🎉 Succès !</h2>
+    <p id="modalMessage">Votre compte a été créé avec succès !</p>
+    <button id="goDashboard">Aller au Dashboard</button>
+  </div>
+</div>
+
+<script>
+const signupForm = document.getElementById('signupForm');
+const modal = document.getElementById('successModal');
+const modalMessage = document.getElementById('modalMessage');
+const closeModal = document.querySelector('.modal .close');
+const goDashboard = document.getElementById('goDashboard');
+
+// Fonction pour afficher la modal
+function showModal(message, type = 'success', redirectUrl = null){
+  const modalTitle = modal.querySelector('h2');
+
+  modalMessage.textContent = message;
+
+  if(type === 'success'){
+    modalTitle.textContent = '🎉 Succès !';
+    modalTitle.style.color = '#28a745';
+    goDashboard.style.display = 'inline-block';
+    goDashboard.onclick = () => {
+      modal.style.display = 'none';
+      if(redirectUrl) window.location.href = redirectUrl;
+    };
+  } else {
+    modalTitle.textContent = '❌ Erreur !';
+    modalTitle.style.color = '#dc3545';
+    goDashboard.style.display = 'none';
+  }
+
+  modal.style.display = 'flex';
+}
+
+// Regex pour email et mot de passe
+const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const passwordRegex = /^(?=.[A-Z])(?=.\d)[A-Za-z\d]{4,7}$/; // 4-7 chars, 1 maj, 1 chiffre
+
+signupForm.addEventListener('submit', function(e){
+  e.preventDefault();
+
+  const firstName = document.getElementById('firstName').value.trim();
+  const lastName = document.getElementById('lastName').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const confirmPassword = document.getElementById('confirmPassword').value;
+
+  // Vérification champs vides
+  if(!firstName || !lastName || !email || !password || !confirmPassword){
+    showModal("Veuillez remplir tous les champs !", 'error');
+    return;
+  }
+
+  // Vérification email
+  if(!emailRegex.test(email)){
+    showModal("Adresse email invalide !", 'error');
+    return;
+  }
+
+  // Vérification mot de passe
+  if(!passwordRegex.test(password)){
+    showModal("Le mot de passe doit contenir 4 à 7 caractères, avec au moins une majuscule et un chiffre !", 'error');
+    return;
+  }
+
+  // Vérification correspondance des mots de passe
+  if(password !== confirmPassword){
+    showModal("Les mots de passe ne correspondent pas !", 'error');
+    return;
+  }
+
+  // Tout est correct : succès
+  showModal(`Compte créé avec succès pour ${firstName} ${lastName} !`, 'success', 'dashboard.html');
+  signupForm.reset();
+});
+
+// Fermeture modal
+closeModal.onclick = () => modal.style.display = 'none';
+window.onclick = e => { if(e.target === modal) modal.style.display = 'none'; };
+</script>
+
+<div id="floatingMenu">
+  <button id="floatingBtn">☰</button>
+  <div id="floatingItems">
+    <a href="#about">À propos</a>
+    <a href="#how">Comment ça marche</a>
+    <a href="#products">Produits</a>
+    <a href="#vendors">Vendeurs</a>
+    <a href="#investors">Investisseurs</a>
+    <a href="#partners">Partenariats</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</div>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu Flottant Animé</title>
+<style>
+  :root {
+    --primary: #F87B1B;
+  }
+
+  /* Bouton flottant */
+  #floatingMenu {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+  }
+
+  #floatingBtn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  #floatingBtn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  }
+
+  /* Items du menu */
+  #floatingItems {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 10px;
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: all 0.3s ease;
+  }
+
+  #floatingItems.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  #floatingItems a {
+    background: #fff;
+    color: var(--primary);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    transition: background 0.2s ease, color 0.2s ease, transform 0.3s ease;
+    transform: translateY(10px);
+    opacity: 0;
+  }
+
+  /* Animation staggered pour chaque item */
+  #floatingItems.show a {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  #floatingItems a:hover {
+    background: var(--primary);
+    color: #fff;
+    transform: translateX(3px);
+  }
+</style>
+</head>
+<body>
+
+<div id="floatingMenu">
+  <button id="floatingBtn">+</button>
+  <div id="floatingItems">
+    <a href="#">Lien 1</a>
+    <a href="#">Lien 2</a>
+    <a href="#">Lien 3</a>
+  </div>
+</div>
+
+<script>
+  const btn = document.getElementById('floatingBtn');
+  const items = document.getElementById('floatingItems');
+
+  btn.addEventListener('click', () => {
+    items.classList.toggle('show');
+
+    // Effet "stagger" pour chaque lien
+    const links = items.querySelectorAll('a');
+    links.forEach((link, index) => {
+      link.style.transitionDelay = items.classList.contains('show') ? `${index * 0.05}s` : '0s';
+    });
+  });
+</script>
+
+</body>
+</html>
+
+
+
+
+<script>
+  const btn = document.getElementById("floatingBtn");
+const menu = document.getElementById("floatingItems");
+
+btn.addEventListener("click", () => {
+  menu.style.display = menu.style.display === "block" ? "none" : "block";
+});
+
+document.addEventListener("click", (e) => {
+  if (!document.getElementById("floatingMenu").contains(e.target)) {
+    menu.style.display = "none";
+  }
+});
+</script>
+</body>
+</html>
+
+
+
+
+
+
+const fusionForm = document.getElementById("fusionForm");
+  if (!fusionForm) return;
+
+  fusionForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    // CGU obligatoire
+    const cguAccepted = document.getElementById("acceptCgu");
+    if (!cguAccepted || !cguAccepted.checked) {
+      showToast(
+        "Vous devez accepter les CGU et la politique de confidentialité."
+      );
+      return;
+    }
+
+    // Mot de passe obligatoire en mode FULL
+    const password = document.getElementById("password")?.value.trim();
+    if (mode === "full" && !isValidPassword(password)) {
+      showToast("Mot de passe invalide (6 caractères minimum).");
+      return;
+    }
+
+    // Validation objet
+    const objectName = document.getElementById("objectName").value.trim();
+    if (!objectName) {
+      showToast("Veuillez saisir le nom de l'objet.");
+      return;
+    }
+
+    // Récupérer ou créer utilisateur
+    let user = sessionUser;
+    if (!user && mode === "full") {
+      const ownerName = document.getElementById("ownerName").value.trim();
+      const phone1 = document.getElementById("phone1").value.trim();
+      if (!ownerName || !phone1) {
+        showToast("Nom et téléphone obligatoires.");
+        return;
+      }
+      user = {
+        id: "USR" + Date.now(),
+        ownerName,
+        phone1,
+        phone2: document.getElementById("phone2").value,
+        email: document.getElementById("email").value,
+        facebook: document.getElementById("facebook").value,
+      };
+      sessionStorage.setItem("makwabUser", JSON.stringify(user));
+    }
+
+    // Construire payload
+    const payload = {
+      qrId: qrID, // 🔹 QR ID pour activer le QR vierge
+      mode: mode,
+      user: {
+        name: user.ownerName,
+        phone1: user.phone1,
+        phone2: user.phone2,
+        email: user.email,
+        facebook: user.facebook,
+        password: mode === "full" ? password : undefined,
+      },
+      object: {
+        name: objectName,
+        category: document.getElementById("category").value,
+        description: document.getElementById("objectDesc").value.trim(),
+        reward: document.getElementById("rewardCheck").checked,
+      },
+      cguAccepted: true,
+    };
+
+    try {
+       const res = await fetchWithTimeout(
+  `${API_BASE_URL}/api/qr/${encodeURIComponent(payload.codeQR)}/associer-objet`,
+  {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload), // le reste des infos de l'objet
+  },
+  6000
+);
+
+
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        showToast("Erreur serveur : impossible d'enregistrer.");
+        console.error(data);
+        return;
+      }
+
+      showToast("✅ Objet enregistré. Redirection...", 2500);
+
+      // Redirection vers fiche consultative après enregistrement
+      setTimeout(() => {
+        window.location.href = `objects/fiche-consultative.html?id=${encodeURIComponent(
+          data.objectId
+        )}`;
+      }, 2000);
+
+      // 🔹 Optionnel : envoyer scan-event (sera ajouté plus tard)
+      /*
+      await fetchWithTimeout(`${API_BASE_URL}/scan-event`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ qrId: qrID, userId: user.id, timestamp: Date.now() }),
+      });
+      */
+    } catch (err) {
+      console.error(err);
+      showToast(err.message);
+    }
+  });

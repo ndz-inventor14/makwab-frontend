@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>makwab — Admin • Éditer Objet</title>
+<link rel="icon" href="icon/logo.ico">
+<meta name="description" content="Édition d'un objet Makwab — Admin" />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="../admin/css/admin-objet-edit.css">
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+<div class="min-h-screen flex">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar bg-white border-r p-4 hidden md:block">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-10 h-10 rounded-full bg-orange-500 flex items-center justify-center text-white font-bold">M</div>
+      <div>
+        <h1 class="text-lg font-semibold">makwab Admin</h1>
+        <p class="text-xs text-gray-500">Tableau de contrôle</p>
+      </div>
+    </div>
+    <nav class="space-y-1">
+      <button class="w-full text-left px-3 py-2 rounded hover:bg-gray-100 flex items-center gap-3" onclick="window.location.href='admin.html'">🏠 Dashboard</button>
+      <button class="w-full text-left px-3 py-2 rounded hover:bg-gray-100 flex items-center gap-3" onclick="window.location.href='admin-users.html'">👥 Utilisateurs</button>
+      <button class="w-full text-left px-3 py-2 rounded hover:bg-gray-100 flex items-center gap-3 active:bg-gray-200">📦 Objets</button>
+      <button class="w-full text-left px-3 py-2 rounded hover:bg-gray-100 flex items-center gap-3 text-red-600" id="logoutBtn">🔒 Déconnexion</button>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 p-6">
+    <header class="mb-6">
+      <h2 class="text-2xl font-semibold">Éditer Objet</h2>
+      <p class="text-sm text-gray-500">Modifier les informations d’un objet makwab</p>
+    </header>
+
+    <div class="card max-w-xl mx-auto p-6">
+      <form id="editObjectForm" class="space-y-4">
+        <input type="hidden" id="objectId" />
+
+        <div>
+          <label class="block font-semibold mb-1">Nom de l’objet</label>
+          <input type="text" id="objectName" class="w-full border rounded px-3 py-2" required>
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-1">Catégorie</label>
+          <input type="text" id="category" class="w-full border rounded px-3 py-2">
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-1">Description</label>
+          <textarea id="objectDesc" class="w-full border rounded px-3 py-2" rows="3"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-1">Récompense</label>
+          <select id="reward" class="w-full border rounded px-3 py-2">
+            <option value="0">Non</option>
+            <option value="1">Oui</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-1">Propriétaire (ID)</label>
+          <input type="text" id="ownerId" class="w-full border rounded px-3 py-2" required>
+        </div>
+
+        <div class="flex justify-end gap-3 mt-4">
+          <button type="submit" class="px-4 py-2 rounded bg-orange-500 text-white">Enregistrer</button>
+          <button type="button" class="px-4 py-2 rounded border" id="cancelBtn">Annuler</button>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
+
+<script src="../admin/js/admin-objet-edit.js"></script>
+</body>
+</html>

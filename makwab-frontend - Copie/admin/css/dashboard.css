@@ -1,0 +1,87 @@
+/* Cartes */
+/* .card {
+  @apply bg-white p-4 rounded-lg shadow;
+} */
+
+/* Boutons de navigation */
+/* .nav-btn {
+  @apply w-full text-left px-3 py-2 rounded hover:bg-gray-100 flex items-center gap-3;
+}
+.nav-btn.active {
+  @apply bg-gray-200 font-semibold;
+} */
+
+/* Table scroll horizontal */
+/* .table-scroll {
+  @apply overflow-x-auto;
+} */
+
+/* Avatar */
+/* .avatar {
+  @apply w-9 h-9 rounded-full;
+} */
+
+
+/* admin.css */
+
+/* Corps général */
+body {
+  @apply bg-gray-50 font-sans text-gray-800;
+}
+
+.card {
+  @apply bg-white p-4 rounded shadow mb-4;
+}
+
+.table-scroll {
+  @apply overflow-x-auto;
+}
+
+table th, table td {
+  @apply px-3 py-2 text-left;
+}
+
+.object-card {
+  @apply bg-white p-3 rounded shadow mb-3;
+}
+
+.row {
+  @apply flex justify-between items-center mb-2;
+}
+
+.muted {
+  @apply text-gray-500 text-sm;
+}
+
+.muted-small {
+  @apply text-gray-400 text-xs;
+}
+
+.object-actions button {
+  @apply px-3 py-1 rounded text-white text-sm;
+}
+
+.btn-view {
+  @apply bg-blue-500 hover:bg-blue-600;
+}
+
+.btn-delete {
+  @apply bg-red-500 hover:bg-red-600;
+}
+
+/* Sidebar mobile toggle */
+#toggleSidebar {
+  @apply md:hidden px-2 py-1 bg-white shadow rounded;
+}
+
+/* Avatar */
+.avatar {
+  @apply w-9 h-9 rounded-full;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    @apply hidden;
+  }
+}

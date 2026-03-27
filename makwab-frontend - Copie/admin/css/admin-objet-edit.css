@@ -1,0 +1,68 @@
+/* admin-objet-edit.css */
+
+/* Corps général */
+body {
+  @apply bg-gray-50 font-sans text-gray-800;
+}
+
+.sidebar {
+  @apply bg-white border-r p-4 hidden md:block;
+}
+
+.card {
+  @apply bg-white p-4 rounded shadow mb-4;
+}
+
+.object-card {
+  @apply bg-white p-3 rounded shadow mb-3;
+}
+
+.row {
+  @apply flex justify-between items-center mb-2;
+}
+
+.muted {
+  @apply text-gray-500 text-sm;
+}
+
+.muted-small {
+  @apply text-gray-400 text-xs;
+}
+
+.object-actions button {
+  @apply px-3 py-1 rounded text-white text-sm;
+}
+
+.btn-view {
+  @apply bg-blue-500 hover:bg-blue-600;
+}
+
+.btn-delete {
+  @apply bg-red-500 hover:bg-red-600;
+}
+
+/* Formulaire édition */
+#editObjectForm input,
+#editObjectForm textarea,
+#editObjectForm select {
+  @apply w-full border rounded px-3 py-2;
+}
+
+#editObjectForm button {
+  @apply px-4 py-2 rounded;
+}
+
+#editObjectForm button[type="submit"] {
+  @apply bg-orange-500 text-white hover:bg-orange-600;
+}
+
+#editObjectForm button#cancelBtn {
+  @apply border bg-white hover:bg-gray-100;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    @apply hidden;
+  }
+}

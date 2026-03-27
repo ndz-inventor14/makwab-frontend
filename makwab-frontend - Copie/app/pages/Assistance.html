@@ -1,0 +1,174 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assistance makwab</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+   <link rel="icon" href="../assets/icon/icon.ico">
+   <link rel="stylesheet" href="../css/assistance.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Assistance makwab</h1>
+    <nav>
+      <a href="../../index.html">Accueil</a>
+      <a href="CGU.html">CGU</a>
+      <a href="Politique-de-confidentialité.html">Politique</a>
+      <a href="https://wa.me/237691020705?text=Bonjour%20makwab,%20je%20voudrais%20plus%20d'infos">WhatsApp</a>
+    </nav>
+  </header>
+
+  <!-- Intro -->
+  <section class="intro">
+    <h2>Besoin d’aide ?</h2>
+    <p style="font-weight: 500;">Bienvenue sur l’espace Assistance makwab ! Retrouvez ici toutes les réponses à vos questions et des guides pour sécuriser et gérer vos objets enregistrés.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section-container">
+    <h3>Questions fréquentes</h3>
+    <div class="cards-grid">
+      <div class="card">
+        <h4>Comment fonctionne un QR makwab ?</h4>
+        <p style=" color: white; font-weight: 500;">Chaque QR makwab est lié à une fiche objet sécurisée. Lorsqu’il est scanné, le trouveur peut contacter le propriétaire sans voir ses coordonnées.</p>
+      </div>
+      <div class="card">
+        <h4>Que faire si je ne retrouve pas mon objet ?</h4>
+        <p style= " color: white; font-weight: 500;">Vérifiez vos notifications makwab, soyez patient , le système  de restitution de makwab dépend en en grande partie du scan du trouveur ; mais néanmoins nous seront toujours informés à chaque scan de votre objet peut importe son emplacement .</p>
+      </div>
+      <div class="card">
+        <h4>Comment transférer un QR à une autre personne ?</h4>
+        <p style=" color: white;  font-weight: 500;">Vous pouvez transférer la propriété via le dashboard en suivant les étapes pour associer le QR à un nouveau compte moyenant un montant symbolique ( option à venir ) .</p>
+      </div>
+      <div class="card">
+        <h4>Comment sécuriser mes objets enregistrés ?</h4>
+        <p style=" color: white;  font-weight: 500;">Utilisez un mot de passe fort, activez les notifications et vérifiez régulièrement votre dashboard.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tutoriels -->
+  <section class="section-container">
+    <h3>Tutoriels & guides pratiques</h3>
+    <div class="cards-grid">
+      <div class="card"><p style=" color: white;  font-weight: 500;" >📌 Comment scanner un QR makwab</p>Vous commencez tout d'abord par</div>
+      <div class="card"><p style=" color: white;  font-weight: 500;">📌 Ajouter un objet sur votre compte</p></div>
+      <div class="card"><p style=" color: white;  font-weight: 500;">📌 Réception de notifications et suivi d’objet</p></div>
+      <div class="card"><p style=" color: white;  font-weight: 500;">📌 Transfert de QR makwab à une autre personne</p></div>
+    </div>
+  </section>
+
+  <!-- Formulaire contact -->
+  <section class="contact">
+    <h3>Contactez-nous</h3>
+    <form action="#" method="POST">
+      <input type="text" name="name" placeholder="Nom et prénom" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <select name="subject" required>
+        <option style="font-weight: 500;" value="">Sélectionner le sujet</option>
+        <option style="font-weight: 500;" value="objet-perdu">Objet perdu</option>
+        <option style="font-weight: 500;" value="probleme-technique">Problème technique</option>
+        <option style="font-weight: 500;" value="autre">Autre</option>
+      </select>
+      <textarea name="message" rows="5" placeholder="Décrivez votre problème" required></textarea>
+      <button type="submit">Envoyer ma demande</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 makwab – Tous droits réservés</p>
+    <p><a href="CGU.html">CGU</a> | <a href="Politique-de-confidentialité.html">Politique de confidentialité</a> | <a href="../../index.html">Acceuil</a></p>  |  <a href="https://wa.me/237691020705?text=Bonjour%20makwab,%20je%20voudrais%20plus%20d'infos">WhatsApp</a>
+  </footer>
+
+
+ <script type="module">
+  import { API_BASE_URL } from "./js/app.js";
+
+
+// === Sélection du formulaire ===
+const assistanceForm = document.querySelector('.contact form');
+
+// Créer le modal pour feedback utilisateur
+const modal = document.createElement('div');
+modal.style.position = 'fixed';
+modal.style.top = 0;
+modal.style.left = 0;
+modal.style.width = '100%';
+modal.style.height = '100%';
+modal.style.background = 'rgba(0,0,0,0.8)';
+modal.style.display = 'none';
+modal.style.alignItems = 'center';
+modal.style.justifyContent = 'center';
+modal.style.zIndex = 9999;
+modal.innerHTML = `
+  <div style="background:#fff; padding:2rem; border-radius:12px; max-width:400px; text-align:center;">
+    <p id="modalMessage"></p>
+    <button id="closeModal" style="margin-top:1rem; padding:0.5rem 1rem; border:none; border-radius:8px; cursor:pointer;">Fermer</button>
+  </div>
+`;
+document.body.appendChild(modal);
+
+const modalMessage = document.getElementById('modalMessage');
+const closeModal = document.getElementById('closeModal');
+
+// Fonction pour afficher le modal
+function showModal(message) {
+  modalMessage.textContent = message;
+  modal.style.display = 'flex';
+}
+
+// Fermer modal
+closeModal.addEventListener('click', () => modal.style.display = 'none');
+window.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+
+// Validation email simple
+function isValidEmail(email) {
+  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return regex.test(email);
+}
+
+// Soumission du formulaire
+assistanceForm.addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const name = assistanceForm.elements['name'].value.trim();
+  const email = assistanceForm.elements['email'].value.trim();
+  const subject = assistanceForm.elements['subject'].value.trim();
+  const message = assistanceForm.elements['message'].value.trim();
+
+  if (!name || !email || !subject || !message) {
+    showModal('❌ Veuillez remplir tous les champs !');
+    return;
+  }
+
+  if (!isValidEmail(email)) {
+    showModal('❌ Email invalide !');
+    return;
+  }
+
+  // Envoi au backend PHP
+   fetch(`${API_BASE_URL}/api/contact`, {
+
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, email, subject, message })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      showModal('✅ Message envoyé avec succès ! Nous vous répondrons sur WhatsApp ou par mail.');
+      assistanceForm.reset();
+    } else {
+      showModal('❌ ' + (data.message || 'Une erreur est survenue. Veuillez réessayer.'));
+    }
+  })
+  .catch(err => showModal('❌ Une erreur est survenue. Veuillez réessayer.'));
+});
+</script>
+
+</body>
+</html>

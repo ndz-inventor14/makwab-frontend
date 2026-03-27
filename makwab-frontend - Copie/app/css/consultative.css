@@ -1,0 +1,92 @@
+:root{
+  --bg:#F87B1B; --card:#ffffff; --muted:#6b7280; --accent:#F87B1B;
+  --radius:14px; --maxw:980px;
+  font-family:"Quicksand", sans-serif;
+}
+
+/* Style premium pour le titre H1 */
+.titre-profil {
+  font-size: 2.2em;           /* Taille plus grande que le texte normal */
+  font-weight: 700;
+  text-align: center;
+  color: #F87B1B;             /* Couleur orange Makwab */
+  margin: 16px 0 24px 0;
+  letter-spacing: 1px;
+  position: relative;
+}
+
+/* Ligne décorative sous le titre */
+.titre-profil::after {
+  content: "";
+  display: block;
+  width: 180px;
+  height: 4px;
+  background: linear-gradient(90deg, #F87B1B, #ffb366); /* Dégradé subtil */
+  margin: 8px auto 0;
+  border-radius: 2px;
+  box-shadow: 0 2px 6px rgba(248,123,27,0.3);
+}
+
+/* Option lueur douce pour faire ressortir le texte */
+.titre-profil {
+  text-shadow: 0 0 6px rgba(248,123,27,0.25);
+}
+
+/* Conteneur des cartes */
+#channelsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* Chaque canal */
+.card-channel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 20px;
+  background: #fff;
+  border-radius: 18px;
+  font-weight: 700;
+  font-size: 1.1em;
+  color: #111;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  cursor: default;
+}
+
+/* Petit effet au survol */
+.card-channel:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* Couleurs spécifiques pour chaque type de canal */
+.card-channel[data-channel="WhatsApp"] { background: #25D366; color: #fff; }
+.card-channel[data-channel="Appels"]    { background: #1E88E5; color: #fff; }
+.card-channel[data-channel="Email"]     { background: #F87B1B; color: #fff; }
+.card-channel[data-channel="Facebook"]  { background: #4267B2; color: #fff; }
+body{
+  margin:0; padding:32px; display:flex; justify-content:center; background:var(--bg);
+  font-family:"Quicksand", sans-serif;
+}
+.container{max-width:var(--maxw); width:100%;}
+.card{background:var(--card); border-radius:var(--radius); padding:20px; box-shadow:0 6px 22px rgba(15,20,30,0.07);}
+.logo-center{text-align:center; margin-bottom:20px;}
+.logo-center img{width:35%; height:auto; border-radius:12px;}
+.slogan-makwab{font-size:1em; text-align:center; line-height:1.5; margin-top:4px;}
+.slogan-makwab strong{color:var(--accent);}
+.titre-makwab{text-align:center; font-size:1.8em; font-weight:700; margin-bottom:1em; position: relative; display: inline-block; border-bottom: #F87B1B 3px solid; padding-bottom: 4px;}
+.titre-makwab span{color:var(--accent);}
+.grid{display:grid; grid-template-columns:360px 1fr; gap:20px;}
+.img-wrap{border-radius:10px; overflow:hidden; background:#efefef; min-height:240px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:4px;}
+.img-wrap img{width:100%; height:100%; object-fit:cover; border-radius:8px;}
+.section{padding:12px; border-radius:10px; background:#fbfdff; margin-bottom:12px;}
+.small{font-size:13px; color:var(--muted);}
+.cards-row{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;}
+.card-channel{background:var(--accent); color:white; padding:4px 10px; border-radius:8px; font-size:0.85em;}
+.btn-dashboard{background:var(--accent); color:#fff; border:none; padding:12px 16px; border-radius:12px; cursor:pointer; font-weight:700; margin-top:12px; width:100%; font-family: "Quicksand", sans-serif;  text-shadow: 0 0 6px rgba(248,123,27,0.25); ;}
+blockquote.makwab-quote{font-style:italic; font-size:1em; color:#333; background:#faf8f3; border-left:4px solid #f4b400; padding:1em 1.5em; border-radius:0 12px 12px 0; box-shadow:0 2px 6px rgba(0,0,0,0.08); margin-bottom:12px;}
+.makwab-quote footer{font-style:normal; text-align:right; color:#666; margin-top:0.5em;}
+@media(max-width:900px){ .grid{grid-template-columns:1fr;} .img-wrap{min-height:200px;} #logo{width: 200px;} }

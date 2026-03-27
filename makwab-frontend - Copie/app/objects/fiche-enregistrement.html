@@ -1,0 +1,174 @@
+ <!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>makwab — Enregistrement (Premium)</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="icon" href="../assets/icon/icon.ico">
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/fiche-enreg.css">
+</head>
+
+<body>
+<main class="container">
+  <div class="card" role="main" aria-labelledby="titre">
+
+    <h1 class="titre" id="titre">
+      Enregistrement <span style="color:#F87B1B;">makwab</span>
+    </h1>
+
+    <div class="logo-wrap">
+      <img src="../assets/images/logo/logo-makwab.png" alt="Logo makwab" id="logo">
+    </div>
+
+    <div class="slogan">
+      <div class="line1">Ce qui t’est précieux n’a pas de prix</div>
+      <div class="line2">• Protège-le avec <strong>makwab</strong></div>
+    </div>
+    <br>
+    <form id="fusionForm" autocomplete="off" novalidate>
+
+      <!-- ================= PROPRIÉTAIRE ================= -->
+      <div id="ownerFields">
+
+        <div class="row">
+          <div class="col">
+            <label for="ownerName" class="field-label">Nom et prénom</label>
+            <input id="ownerName" type="text" placeholder="Ex. Ateba André">
+          </div>
+
+          <div class="col">
+            <label for="phone1" class="field-label">Téléphone principal (WhatsApp)</label>
+            <input id="phone1" type="text" placeholder="Ex. +2376XXXXXXXX">
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:12px;">
+          <div class="col">
+            <label for="phone2" class="field-label">Téléphone secondaire</label>
+            <input id="phone2" type="text" placeholder="Ex. +2376XXXXXXXX">
+          </div>
+
+          <div class="col">
+            <label for="email" class="field-label">Adresse email</label>
+            <input id="email" type="email" placeholder="Ex. moi@gmail.com">
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <label for="facebook" class="field-label">Facebook</label>
+          <input id="facebook" type="text" placeholder="Ex. Votre nom // ou le lien de votre compte ">
+          <div class="small-muted">
+            Ces informations facilitent la mise en relation (Donc il est vivement recommandé de les fournir).
+          </div>
+        </div>
+
+        <hr style="margin:18px 0; border:none; height:1px; background:#f1f3f6;">
+      </div>
+
+      <!-- ================= OBJET ================= -->
+      <div>
+
+        <label for="objectName" class="field-label">Nom de l’objet</label>
+        <input id="objectName" type="text"
+               placeholder="Ex. Ma CNI, Mon téléphone, Mon acte de naissance etc."
+               required>
+
+        <div class="row" style="margin-top:10px;">
+          <div class="col">
+            <label for="category" class="field-label">Catégorie</label>
+            <select id="category">
+              <option value="CNI">Carte nationale d'identité</option>
+              <option value="diplome">Diplome (plastifié)</option>
+              <option value="Permis">Permis de conduire</option>
+              <option value="Passeport">Passeport</option>
+              <option value="CarteBancaire">Carte bancaire (avec etui de protection)</option>
+              <option value="Téléphone">Téléphone portable</option>
+              <option value="Portefeuille">Portefeuille</option>
+              <option value="ActeNaissance">Acte de naissance (plastifié)</option>
+              <option value="Autre">Autre</option>
+            </select>
+          </div>
+
+          <div class="col" style="display:flex; align-items:flex-end;">
+            <div>
+              <input id="rewardCheck" type="checkbox"
+                     style="width:auto; transform:scale(1.05);">
+              <label for="rewardCheck"
+                     style="margin-left:8px; font-weight:700; color:#F87B1B;">
+                Placer une récompense
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <label for="objectDesc" class="field-label">Description de l’objet</label>
+          <textarea id="objectDesc"
+                    placeholder="Couleur, signes distinctifs, détails utiles…"></textarea>
+        </div>
+
+        <!-- <div style="margin-top:12px;">
+          <label class="field-label">Photos de l’objet (optionnel)</label>
+          <div class="file-input">
+            <input id="objectPhoto" type="file" accept="image/*" multiple>
+            <div class="photo-preview" id="photoPreview"></div>
+          </div>
+          <div class="small-muted">
+            JPG/PNG — max 3 photos. Elles facilitent la restitution.
+          </div>
+        </div> -->
+
+      </div>
+
+
+       <!-- ========== MOT DE PASSE (mode FULL) ========== -->
+<div style="margin-top:18px;">
+  <label for="password" class="field-label">Mot de passe (pour votre compte)</label>
+
+  <div style="display:flex; align-items:center; gap:8px; border:1px solid #ccc; border-radius:8px; padding:6px 10px;">
+    <input id="password" type="password"
+           placeholder="Définissez un mot de passe (6+ caractères)"
+           style="flex:1; border:none; outline:none; font-family:'Quicksand', sans-serif; font-size:15px;">
+    <span id="togglePassword" style="cursor:pointer; font-size:20px;">🙈</span>
+  </div>
+
+  <div class="small-muted" style="margin-top:4px; font-size:13px;">
+    Ce mot de passe vous permettra de vous connecter plus tard depuis la page d’accueil.
+  </div>
+</div>
+
+ 
+
+
+
+      <!-- ================= CGU ================= -->
+      <div class="legal-check">
+        <label class="acceptCgu">
+          <input type="checkbox" id="acceptCgu" required>
+          <span>
+             J’accepte les conditions d’utilisation et la politique de confidentialité de
+            <span style="color:#F87B1B;">makwab</span>.
+          </span>
+        </label>
+      </div>
+      <br>
+      <div class="actions">
+        <button class="btn" type="submit" id="submitBtn">Enregistrer</button>
+      </div>
+
+    </form>
+
+    <footer>&copy; 2025 makwab. Tous droits réservés.</footer>
+
+  </div>
+</main>
+<script src="../js/app.js"></script>
+<script type="module" src="../js/fiche-enreg.js"></script>
+</body>
+</html>

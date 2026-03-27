@@ -1,0 +1,93 @@
+body {
+      font-family: 'Quicksand', sans-serif;
+      background: #F87B1B;
+      display: flex;
+      justify-content: center;
+      padding: 2rem;
+      margin: 0;
+    }
+
+    .finder-card {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 600px;
+      width: 100%;
+      padding: 2rem;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+    }
+
+    .logo-header {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .titre-fiche {
+      color: #F87B1B;
+      font-weight: 700;
+      text-align: center;
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+   
+
+    .message-rassurant {
+      background: #fff7f0;
+      padding: 1rem;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      color: #333;
+    }
+
+    .form-control {
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      border: 2px solid #ddd;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+     .reco-list {
+  padding: 0;
+  list-style: none;
+  text-align: center;   /* ⭐ centre tout le texte */
+}
+
+.reco-item {
+  background: #faf8f3;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+
+  display: flex;
+  justify-content: center;     /* centre horizontalement */
+  align-items: center;         /* centre verticalement */
+  gap: 0.7rem;
+  text-align: center;          /* ⭐ centre les phrases */
+}
+
+    /* ⭐ Nouveau bouton premium Makwab */
+    .btn-makwab {
+      background: linear-gradient(90deg, #FF7B1B, #FF9F47);
+      color: white;
+      font-weight: 700;
+      border-radius: 18px;
+      padding: 15px 0;
+      width: 100%;
+      font-size: 1.15rem;
+      border: none;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      transition: 0.25s ease;
+    }
+
+    .btn-makwab:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+    }

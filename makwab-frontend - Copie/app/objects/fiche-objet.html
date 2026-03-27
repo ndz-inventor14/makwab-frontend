@@ -1,0 +1,146 @@
+ <!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>makwab — Fiche objet</title>
+<link rel="icon" href="../assets/icon/icon.ico">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/fiche-objet.css">
+</head>
+<body>
+<main class="container">
+  <article class="card">
+    
+    <!-- Logo et slogan -->
+     <h1 class="titre-makwab";><span style="color: linear-gradient(to right, #F87B1B, #ffb366);">Fiche d'objet</span> <span>makwab</span></h1>
+    <div class="logo-center">
+       <img id="logo" src="../assets/images/logo/logo-makwab.png" alt="makwab-logo">
+      <p class="slogan-makwab"  style="font-weight: bold;">
+        <span style="color: linear-gradient(to right , #F87B1B, #ffb366);">Ce qui t’est précieux n’a pas de prix</span><br>
+        Protège-le avec • <strong>makwab</strong>
+      </p>
+    </div>
+    <br>
+
+    <!-- Grille principale -->
+    <div class="grid">
+      
+      <!-- Colonne principale -->
+      <div class="main-col">
+        <figure class="img-wrap" id="objImages"></figure>
+
+        <blockquote class="makwab-quote" style="font-weight: 500;">
+          "Rendre un objet trouvé, c’est plus qu’un geste — c’est une grande preuve d'humanisme et d'amour de son prochain."
+          <footer>— Communauté <strong>makwab</strong></footer>
+        </blockquote>
+        <br>
+        <div class="section">
+          <p class="small muted">Nom de l'objet / Object name</p>
+          <p class="value" id="objectNameVal">—</p>
+          <br>
+          <p class="small muted">Catégorie / Category</p>
+          <p class="value" id="categoryVal">—</p>
+          <br>
+          <p class="small muted">Récompense proposée / Reward</p>
+          <p class="value" id="rewardVal">—</p>
+           <br>
+          <br>
+          <div class="divider"></div>
+
+          <p class="small muted">Description</p>
+          <p class="value" id="descVal">—</p>
+        </div>
+
+        <div class="section">
+          <p class="small muted">QR / Identifiant</p>
+          <br>
+          <div class="qr-container">
+            <div class="qr-box">
+              <svg width="60" height="60" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="2" width="8" height="8" fill="#111"/>
+                <rect x="14" y="2" width="8" height="8" fill="#111"/>
+                <rect x="2" y="14" width="8" height="8" fill="#111"/>
+              </svg>
+            </div>
+            <div class="qr-text">
+              <div class="small muted">ID interne / Internal ID</div>
+              <div class="value" id="refSmall">—</div>
+              <div class="small muted" id="privacyNote"></div>
+            </div>
+          </div>
+          <br>
+          <br>
+          <div class="note">
+            <strong style="color: #F87B1B;">Note :</strong> <span style="font-weight: 500;"> ✨Si vous avez trouvé cet objet, vous pouvez le restituer à son propriétaire en sélectionant l'un des moyens de communication ci-dessous.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Colonne aside -->
+      <aside class="aside-col">
+        <div class="section">
+          <h2>Contacter directement le propriétaire</h2>
+          <br>
+          <p class="value" id="ownerName">Propriétaire : —</p>
+          <br>
+           <div id="contactActions" class="contact-actions">
+  <div class="contact-icon" data-canal="whatsapp">
+    <i class="fab fa-whatsapp fa-2x" style="color:#25D366;"></i>
+    <p class="cta-text">WhatsApp</p>
+  </div>
+
+  <div class="contact-icon" data-canal="call">
+    <i class="fas fa-phone fa-2x"></i>
+    <p class="cta-text">Appeler</p>
+  </div>
+
+  <div class="contact-icon" data-canal="email">
+    <i class="fas fa-envelope fa-2x" style="color:#D44638;"></i>
+    <p class="cta-text">Email</p>
+  </div>
+
+  <div class="contact-icon" data-canal="facebook">
+    <i class="fab fa-facebook fa-2x" style="color:#1877F2;"></i>
+    <p class="cta-text">Facebook</p>
+  </div>
+</div>
+<br>
+          <div class="note small muted">
+            <strong>Note :</strong> Vos coordonnées resteront sécurisées.
+          </div>
+        </div>
+
+        <div class="section">
+          <p class="small muted">Ou bien</p>
+          <br>
+          <button class="btn ghost" id="btnDirections">Déposer l'objet dans un point relais</button>
+          <br>
+          <br>
+          <div class="small muted">
+            <em>Vous pouvez vous rendre directement au point de restitution le plus proche si vous n'avez pas assez de temps pour contacter le propriétaire.</em>
+          </div>
+        </div>
+
+        <div class="section">
+          <p class="small muted" style="color: #F87B1B;">Sécurité / Security :</p><br>
+          <ul class="small muted">
+            <li>Avant d'entrer en contact avec le propriétaire, un petit formulaire vous sera présenté afin de faciliter la mise en relation.</li>
+            <br>
+            <li>Vos coordonnées ne seront utilisées que pour la restitution et ne seront en aucun cas partagées sans autorisation.</li>
+            <br>
+            <li><span class="accent" style="color: #F87B1B;">makwab vous remercie</span> d'accomplir ce geste symbolique.</li>
+          </ul>
+        </div>
+      </aside>
+
+    </div>
+
+    <footer><small>© 2025 makwab — Tous droits réservés.</small></footer>
+  </article>
+</main>
+<script src="../js/app.js"></script>
+<script type="module" src="../js/fiche-objet.js"></script>
+</body>
+</html>

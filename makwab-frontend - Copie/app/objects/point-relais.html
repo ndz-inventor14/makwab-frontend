@@ -1,0 +1,57 @@
+ <!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>makwab — Liste des Points Relais</title>
+  <meta name="description" content="Liste des points relais makwab — contact sécurisé via WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+   <link rel="icon" href="../assets/icon/icon.ico">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/point-relais.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Logo -->
+    <img id="logo" src="../assets/images/logo/logo-makwab.png" alt="makwab-logo">
+    <h1 class="titre-makwab">Liste des Points Relais makwab</h1>
+    <br>
+    <div class="card mb-4" style="background-color:#ffe6e0; border-radius:16px; padding:20px; box-shadow:0 6px 18px rgba(0,0,0,0.1);">
+  <div id="messagesIndicatifs" style="font-family: Quicksand, sans-serif; text-align:center; font-weight:700; color:#333;">
+    <p>●✅Merci de sélectionner le point relais le plus proche en fonction de votre ville 📍.</p>
+    <p>●📌Vous entrez en contact avec le point relais makwab,vous y déposez tout simplement l'objet ; et c'est tout 🙏.</p>
+    <p>●🤝 N’oubliez pas : le respect et la courtoisie sont essentiels lors de la restitution👍.</p>
+  </div>
+</div>
+<br>
+
+    <!-- Liste verticale des villes -->
+    <div id="listeVilles" class="villes-liste"></div>
+
+    
+    <!-- Liste Points Relais -->
+    <div id="pointsRelais"></div>
+
+    <!-- Formulaire trouveur -->
+    <!-- <div id="formTrouveur">
+      <h2>Informations du trouveur</h2>
+      <p style="color:#6b7280; font-size:14px; margin-bottom:15px;">
+        Vos informations seront utilisées uniquement pour faciliter la restitution de l'objet et resteront sécurisées.
+      </p>
+      <form id="trouveurForm">
+        <input type="text" name="nom" placeholder="Votre nom" required>
+        <input type="tel" name="tel" placeholder="Votre numéro de téléphone" required>
+        <input type="email" name="email" placeholder="Votre email (optionnel)">
+        <button type="submit">Envoyer mes informations</button>
+      </form>
+    </div> -->
+
+    <footer>
+      © 2025 makwab — Tous droits réservés.
+    </footer>
+  </div>
+  <script src="../js/point-relais.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+:root{
+      --bg:#fff;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#F87B1B;
+      --danger:#ef4444;
+      --maxw:980px;
+      font-family:"Quicksand", sans-serif;
+      font-weight:600;
+    }
+
+    body{
+      background:var(--accent); 
+      margin:0; 
+      padding:32px; 
+      display:flex; 
+      justify-content:center;
+    }
+
+    .container{
+      width:100%; 
+      max-width:var(--maxw); 
+      background:#fff; 
+      padding:30px; 
+      border-radius:14px;
+      overflow: hidden;
+    }
+
+    #logo{
+      width:40%; 
+      display:block; 
+      margin:0 auto 15px auto;
+    }
+
+     h1.titre-makwab {
+    color: var(--accent);
+    font-size: 2em;
+    text-align: center;
+    margin-bottom: 10px;
+    font-weight: 700;
+    font-family: "Quicksand", sans-serif;
+    position: relative; /* nécessaire pour le soulignement */
+}
+
+h1.titre-makwab::after {
+    content: "";
+    display: block;
+    width: 100%;
+    max-width: 220px;               /* longueur du soulignement */
+    height: 4px;               /* épaisseur du soulignement */
+    margin: 10px auto 0;        /* espacement + centré */
+    border-radius: 10px;
+    background: linear-gradient(to right, #F87B1B, #ffb366); /* dégradé makwab */
+}
+
+    p.subtitle{
+      font-family:"Quicksand", sans-serif; 
+      color:black; 
+      text-align:center; 
+      margin-bottom:30px;
+    }
+
+    /* --- Liste verticale style makwab --- */
+    .villes-liste {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .ville-button {
+      background: #f3f4f6;
+      color: black;
+      padding: 14px;
+      width: 100%;
+      text-align: left;
+      border-radius: 10px;
+      font-family: "Quicksand", sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: 0.25s;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ville-button:hover {
+      background: #e6e6e6;
+    }
+
+    .ville-button.active {
+      background: var(--accent);
+      color: white;
+      transform: scale(1.01);
+    }
+
+    /* --- Point relais cards --- */
+    .point-relais-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 22px rgba(15,20,30,0.07);
+      font-family: "Quicksand", sans-serif;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: all 0.4s ease-in-out;
+    }
+
+    .point-relais-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .point-relais-card h3 {
+      margin: 0 0 8px 0;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .point-relais-card p {
+      margin: 4px 0;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-whatsapp {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      width: 100%;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-whatsapp:hover {
+      background: #e67300;
+    }
+
+    /* --- Formulaire --- */
+    #formTrouveur{
+      background:var(--card); 
+      padding:25px; 
+      border-radius:14px; 
+      box-shadow:0 6px 22px rgba(15,20,30,0.07); 
+      margin-top:30px; 
+      font-family:"Quicksand", sans-serif;
+    }
+
+    #formTrouveur h2{
+      color:var(--accent); 
+      text-align:center; 
+      margin-bottom:20px; 
+      font-family:"Quicksand", sans-serif;
+    }
+
+    #formTrouveur input,#formTrouveur textarea{
+      width:100%; 
+      padding:12px; 
+      margin-bottom:15px; 
+      border-radius:8px; 
+      border:1px solid #ccc; 
+      font-family:"Quicksand", sans-serif;
+    }
+
+    #formTrouveur button{
+      background:var(--accent); 
+      color:#fff; 
+      border:none; 
+      padding:12px; 
+      border-radius:10px; 
+      font-weight:700;
+      width:100%; 
+      font-family:"Quicksand", sans-serif;
+    }
+
+    #formTrouveur button:hover{
+      background:#e67300;
+    }
+
+    footer{
+      font-size:13px;
+      color:var(--muted); 
+      text-align:center;
+      margin-top:12px; 
+      font-family:"Quicksand", sans-serif;
+    }
+
+    @media(max-width:600px){#logo{width:45%;}}
+    @media(max-width: 480px) {
+      h1.titre-makwab::after {
+        max-width: 160px;
+      }
+    }
